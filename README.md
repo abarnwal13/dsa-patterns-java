@@ -21,6 +21,7 @@ javac -d target/classes $(find src -name '*.java')
 java -cp target/classes com.barnwalbuilds.dsa.slidingwindow.SlidingWindowTest
 java -cp target/classes com.barnwalbuilds.dsa.twopointers.MoveZeroesTest
 java -cp target/classes com.barnwalbuilds.dsa.twopointers.ContainerWithMostWaterTest
+java -cp target/classes com.barnwalbuilds.dsa.hashmap.TwoSumTest
 ```
 
 Expected output:
@@ -56,6 +57,11 @@ PASS [1, 1] -> 1
 PASS [5] -> 0
 PASS [] -> 0
 All 5 ContainerWithMostWater tests passed.
+PASS [4, 7, 11, 15] target 18 -> [1, 2]
+PASS [3, 3] target 6 -> [0, 1]
+PASS [6, 3, 9] target 12 -> [1, 2]
+PASS [-4, 7, 2] target 3 -> [0, 1]
+All 4 TwoSum tests passed.
 ```
 
 ## Patterns
@@ -96,6 +102,18 @@ Pattern signals — reach for two pointers when:
 |---|---|---|
 | Container with most water ([LeetCode 11](https://leetcode.com/problems/container-with-most-water/)) | `ContainerWithMostWater` | Area is width x shorter height; move shorter pointer |
 | Move zeroes ([LeetCode 283](https://leetcode.com/problems/move-zeroes/)) | `MoveZeroes` | Swap approach and cleaner write/read approach |
+
+### Hash map (`hashmap`)
+
+Pattern signals — reach for a hash map when:
+
+- You need to remember a value and something about it, such as its index.
+- You can calculate the partner value you need.
+- Checking earlier elements again and again would make brute force O(n^2).
+
+| Problem | Class | Key idea |
+|---|---|---|
+| Two sum ([LeetCode 1](https://leetcode.com/problems/two-sum/)) | `TwoSum` | Store seen number -> index; check `target - num` before inserting |
 
 More patterns land here as their videos publish. Corrections are
 pinned, not hidden.
