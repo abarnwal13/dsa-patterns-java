@@ -23,6 +23,7 @@ java -cp target/classes com.barnwalbuilds.dsa.twopointers.MoveZeroesTest
 java -cp target/classes com.barnwalbuilds.dsa.twopointers.ContainerWithMostWaterTest
 java -cp target/classes com.barnwalbuilds.dsa.hashmap.TwoSumTest
 java -cp target/classes com.barnwalbuilds.dsa.hashmap.ValidAnagramTest
+java -cp target/classes com.barnwalbuilds.dsa.hashmap.GroupAnagramsTest
 ```
 
 Expected output:
@@ -69,6 +70,11 @@ PASS anagram / nagaram -> true
 PASS rat / car -> false
 PASS  /  -> true
 All 5 ValidAnagram tests passed.
+PASS [eat, tea, tan, ate, nat, bat] -> 3 groups
+PASS [] -> 1 group
+PASS [a] -> 1 group
+PASS [listen, silent, hello] -> 2 groups
+All 4 GroupAnagrams tests passed.
 ```
 
 ## Patterns
@@ -122,6 +128,7 @@ Pattern signals — reach for a hash map when:
 |---|---|---|
 | Two sum ([LeetCode 1](https://leetcode.com/problems/two-sum/)) | `TwoSum` | Store seen number -> index; check `target - num` before inserting |
 | Valid anagram ([LeetCode 242](https://leetcode.com/problems/valid-anagram/)) | `ValidAnagram` | Count letters in `s`, count down with `t`; missing or zero count means false |
+| Group anagrams ([LeetCode 49](https://leetcode.com/problems/group-anagrams/)) | `GroupAnagrams` | Sorted letters are group key; map key -> list of original words |
 
 More patterns land here as their videos publish. Corrections are
 pinned, not hidden.
