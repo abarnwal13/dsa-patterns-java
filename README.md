@@ -22,6 +22,7 @@ java -cp target/classes com.barnwalbuilds.dsa.slidingwindow.SlidingWindowTest
 java -cp target/classes com.barnwalbuilds.dsa.twopointers.MoveZeroesTest
 java -cp target/classes com.barnwalbuilds.dsa.twopointers.ContainerWithMostWaterTest
 java -cp target/classes com.barnwalbuilds.dsa.hashmap.TwoSumTest
+java -cp target/classes com.barnwalbuilds.dsa.hashmap.ValidAnagramTest
 ```
 
 Expected output:
@@ -62,6 +63,12 @@ PASS [3, 3] target 6 -> [0, 1]
 PASS [6, 3, 9] target 12 -> [1, 2]
 PASS [-4, 7, 2] target 3 -> [0, 1]
 All 4 TwoSum tests passed.
+PASS listen / silent -> true
+PASS aacc / ccac -> false
+PASS anagram / nagaram -> true
+PASS rat / car -> false
+PASS  /  -> true
+All 5 ValidAnagram tests passed.
 ```
 
 ## Patterns
@@ -114,6 +121,7 @@ Pattern signals — reach for a hash map when:
 | Problem | Class | Key idea |
 |---|---|---|
 | Two sum ([LeetCode 1](https://leetcode.com/problems/two-sum/)) | `TwoSum` | Store seen number -> index; check `target - num` before inserting |
+| Valid anagram ([LeetCode 242](https://leetcode.com/problems/valid-anagram/)) | `ValidAnagram` | Count letters in `s`, count down with `t`; missing or zero count means false |
 
 More patterns land here as their videos publish. Corrections are
 pinned, not hidden.
